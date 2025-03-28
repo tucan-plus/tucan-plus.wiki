@@ -60,3 +60,24 @@ html_extractor::html! {
 ```
 
 This will then store the expression after `=>` in an `Option` bound to the `registered` identifier in this example. The condition checks for the `class` attribute of the next element to be equal to `tbsubhead`.
+
+You can also have an else branch:
+```rust
+html_extractor::html! {
+    let sws = if html_handler.peek().unwrap().value().as_element().unwrap().name() == "input" {
+        <input type="hidden" name="sws" value="0"></input>
+    } => () else {
+        <p>
+            <b>
+                "Semesterwochenstunden:"
+            </b>
+            sws_text
+            <input type="hidden" name="sws" value=sws></input>
+        </p>
+    } => {
+        assert_eq!(sws_text, sws);
+        sws
+    };
+}
+```
+In this case the result is stored in an `Either<Left, Right>` type with the true branch in the left either part and the false branch in the right either part.
