@@ -1,5 +1,7 @@
 # Extract information from HTML
 
+TODO in general fixed html from browser and comments and text ignored
+
 To extract information from HTML the `html_extractor::html!` macro needs to be used. It supports roughly normal html syntax but you need to quote text and you need to close all tags, even void elements. An example looks the following way:
 
 ```rust
