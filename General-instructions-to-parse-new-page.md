@@ -25,3 +25,38 @@ html_extractor::html! {
 ```
 
 You can the access these values in the scope after the macro invocation.
+
+## Loops and conditionals
+
+Often, there is some repeating content, for example:
+
+```rust
+html_extractor::html! {
+    <ul class="nav depth_3 linkItemContainer">
+        let archiv_links = while html_handler.peek().is_some() {
+            <li class="intern depth_3 linkItem " title=title id=_linkclass>
+                <a class=_linkclass href=url>
+                    text
+                </a>
+            </li>
+        } => (title, url, text);
+    </ul>
+}
+```
+
+This will then collect the expression results after the `=>` in a `Vec` bound to the `archiv_links` identifier in this example. The condition `html_handler.peek().is_some()` checks if there are remaining child elements.
+
+Conditional content is also possible, see:
+```rust
+html_extractor::html! {
+    let registered = if html_handler.peek().unwrap().value().as_element().unwrap().attr("class").unwrap() == "tbsubhead" {
+        <tr class="tbsubhead">
+            <td colspan="3">
+                "Sie sind angemeldet!"
+            </td>
+        </tr>
+    } => ();
+}
+```
+
+This will then store the expression after `=>` in an `Option` bound to the `registered` identifier in this example. The condition checks for the `class` attribute of the next element to be equal to `tbsubhead`.
