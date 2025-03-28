@@ -8,14 +8,20 @@ HTML comments are fully ignored and whitespace only text is also ignored. Text n
 To extract information from HTML the `html_extractor::html!` macro needs to be used. It supports roughly normal html syntax but you need to quote text and you need to close all tags, even void elements. An example looks the following way:
 
 ```rust
+let document = parse_document(&content);
+let html_handler = Root::new(document.root());
+let html_handler = html_handler.document_start();
+let html_handler = html_handler.doctype();
 html_extractor::html! {
-    <script type="text/javascript">
-    </script>
-    <title>
-        "Technische Universität Darmstadt"
-    </title>
-    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9"></meta>
-    <link href="/css/colors.css" rel="stylesheet" type="text/css"></link>
+    <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de">
+        <head>
+            <script type="text/javascript">
+            </script>
+            <title>
+                "Technische Universität Darmstadt"
+            </title>
+            <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9"></meta>
+            <link href="/css/colors.css" rel="stylesheet" type="text/css"></link>
 };
 ```
 
