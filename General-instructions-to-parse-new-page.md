@@ -81,3 +81,25 @@ html_extractor::html! {
 }
 ```
 In this case the result is stored in an `Either<Left, Right>` type with the true branch in the left either part and the false branch in the right either part.
+
+# Use subextractors
+
+You can also use subextractors within your extractor:
+
+```rust
+html_extractor::html! {
+    use html_head(html_handler)?;
+}
+```
+
+The subextractor must be an expression that returns the `html_handler`.
+
+The subextractor can also return a value:
+
+```
+html_extractor::html! {
+    let vv = logged_out_head(html_handler, 344);
+}
+```
+
+In this case the subextractor must be an expression that returns a tuple of the `html_handler` in the first position and any value in the second position that will then be assigned to the `vv` identifier in this case.
