@@ -1,6 +1,7 @@
 # Extract information from HTML
 
-TODO in general fixed html from browser and comments and text ignored
+In general the HTML that is parsed should mostly match the parsed HTML from browsers meaning that errors in HTML are fixed using HTML recovery rules. As TUCaN has invalid HTML at several places, this means the source code does not exactly match the parsed code. E.g. tables usually miss a `<tbody>` element which is added in the HTML recovery.
+HTML comments are fully ignored and whitespace only text is also ignored. Text nodes are always trimmed of their surrounding whitespace.
 
 To extract information from HTML the `html_extractor::html!` macro needs to be used. It supports roughly normal html syntax but you need to quote text and you need to close all tags, even void elements. An example looks the following way:
 
