@@ -106,3 +106,16 @@ html_extractor::html! {
 ```
 
 In this case the subextractor must be an expression that returns a tuple of the `html_handler` in the first position and any value in the second position that will then be assigned to the `vv` identifier in this case.
+
+In special cases arbitrary Rust code can be inserted into the parsing process. This should be avoided if possible.
+
+```rust
+html_extractor::html! {
+    <body class="timeout">
+        extern {
+            let _html_handler = html_handler;
+            return Err(TucanError::Timeout);
+        }
+    </body>
+}
+```
