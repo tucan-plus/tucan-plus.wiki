@@ -3,6 +3,8 @@
 In general the HTML that is parsed should mostly match the parsed HTML from browsers meaning that errors in HTML are fixed using HTML recovery rules. As TUCaN has invalid HTML at several places, this means the source code does not exactly match the parsed code. E.g. tables usually miss a `<tbody>` element which is added in the HTML recovery.
 HTML comments are fully ignored and whitespace only text is also ignored. Text nodes are always trimmed of their surrounding whitespace.
 
+## Basics
+
 To extract information from HTML the `html_extractor::html!` macro needs to be used. It supports roughly normal html syntax but you need to quote text and you need to close all tags, even void elements. An example looks the following way:
 
 ```rust
@@ -17,7 +19,9 @@ html_extractor::html! {
 };
 ```
 
-The there is functionality to extract information out of the HTML. The most basic thing is to extract text content or attribute value content:
+## Variables
+
+Then there is functionality to extract information out of the HTML. The most basic thing is to extract text content or attribute value content:
 
 ```rust
 html_extractor::html! {
@@ -29,7 +33,7 @@ html_extractor::html! {
 
 You can the access these values in the scope after the macro invocation.
 
-## Loops and conditionals
+## Loops
 
 Often, there is some repeating content, for example:
 
@@ -48,6 +52,8 @@ html_extractor::html! {
 ```
 
 This will then collect the expression results after the `=>` in a `Vec` bound to the `archiv_links` identifier in this example. The condition `html_handler.peek().is_some()` checks if there are remaining child elements.
+
+## Conditionals
 
 Conditional content is also possible, see:
 ```rust
@@ -85,7 +91,7 @@ html_extractor::html! {
 ```
 In this case the result is stored in an `Either<Left, Right>` type with the true branch in the left either part and the false branch in the right either part.
 
-# Use subextractors
+## Subextractors
 
 You can also use subextractors within your extractor:
 
@@ -106,6 +112,8 @@ html_extractor::html! {
 ```
 
 In this case the subextractor must be an expression that returns a tuple of the `html_handler` in the first position and any value in the second position that will then be assigned to the `vv` identifier in this case.
+
+## Arbitrary Rust code
 
 In special cases arbitrary Rust code can be inserted into the parsing process. This should be avoided if possible.
 
